@@ -1,5 +1,28 @@
+import * as monaco from 'monaco-editor';
 
-$(document).ready(function() {
+
+
+function waitForTinyMCE(callback) {
+    const observer = new MutationObserver(function(mutations, observer) {
+        const target = window.tinyMCE;
+        if (target) {
+            observer.disconnect();
+            callback(target);
+        }
+    })
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+}
+
+waitForTinyMCE(function(tinyMCE) {
+    console.log("TinyMCE loaded");
+    loadMonaco();
+});
+
+
+function loadMonaco() {
 	const module = ExternalModules.Monaco.ExternalModule;
 	let this_editor = null;
 
@@ -7,8 +30,9 @@ $(document).ready(function() {
 	let cur_el = {destroyed: true};
 
 	if (1) {
-	targetObject = tinyMCE;
-	handler = {
+    console.dir(window.tinyMCE);
+	let targetObject = window.tinyMCE;
+	let handler = {
 		set(obj, property, value) {
 			obj[property] = value;
 			if (
@@ -31,7 +55,7 @@ $(document).ready(function() {
 			return true;
 		}
 	};
-	tinymce = new Proxy(targetObject, handler);
+	let tinymce = new Proxy(targetObject, handler);
 
 	} else {
 
@@ -81,19 +105,10 @@ $(document).ready(function() {
 			return;
 		}
 
-		// FIXME
-		// I would love to replace this with a local install
-		// but I do not know what I am doing
-		let t = "";
-		t = module.tt('monaco_path');
-		t = "https://cdn.jsdelivr.net/npm/monaco-editor@0.54.0/min/vs"; // this always works
-		console.log(`require config: ${t}`);
-		require.config({ paths: { vs: t } });
-
 		target_element = $("#monaco_div")[0];
 
-		require(["vs/editor/editor.main"], function () {
-			var editor = monaco.editor.create(target_element, {
+		
+		var editor = monaco.editor.create(target_element, {
 				value: original_content,
 				language: "html",
 				automaticLayout: true,
@@ -102,9 +117,6 @@ $(document).ready(function() {
 				minimap: {enabled: false}
 			});
 			this_editor = editor;
-		});
-
-
 	}
 
 	function overwriteContent() {
@@ -141,4 +153,4 @@ $(document).ready(function() {
 		}
 		return true;
 	}
-});
+};

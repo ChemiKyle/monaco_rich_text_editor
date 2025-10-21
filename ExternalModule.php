@@ -24,9 +24,7 @@ class ExternalModule extends AbstractExternalModule {
 			["monaco_path" => "../modules/" . $this->getModuleDirectoryName() . "/node_modules/monaco-editor/min/vs"]
 		);
 
-		// HACK: allow call to require without understanding webpack
-		$this->includeJs("node_modules/monaco-editor/min/vs/loader.js");
-		$this->includeJs("js/monaco_inject.js");
+		$this->includeJs("dist/app.js");
 	}
 
 
