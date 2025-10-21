@@ -1,7 +1,28 @@
 import * as monaco from 'monaco-editor';
 
 
-$(document).ready(function() {
+
+function waitForTinyMCE(callback) {
+    const observer = new MutationObserver(function(mutations, observer) {
+        const target = window.tinyMCE;
+        if (target) {
+            observer.disconnect();
+            callback(target);
+        }
+    })
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+}
+
+waitForTinyMCE(function(tinyMCE) {
+    console.log("TinyMCE loaded");
+    loadMonaco();
+});
+
+
+function loadMonaco() {
 	const module = ExternalModules.Monaco.ExternalModule;
 	let this_editor = null;
 
@@ -9,8 +30,9 @@ $(document).ready(function() {
 	let cur_el = {destroyed: true};
 
 	if (1) {
-	targetObject = tinyMCE;
-	handler = {
+    console.dir(window.tinyMCE);
+	let targetObject = window.tinyMCE;
+	let handler = {
 		set(obj, property, value) {
 			obj[property] = value;
 			if (
@@ -33,7 +55,7 @@ $(document).ready(function() {
 			return true;
 		}
 	};
-	tinymce = new Proxy(targetObject, handler);
+	let tinymce = new Proxy(targetObject, handler);
 
 	} else {
 
@@ -131,4 +153,4 @@ $(document).ready(function() {
 		}
 		return true;
 	}
-});
+};
