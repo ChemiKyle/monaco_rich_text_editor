@@ -1,5 +1,12 @@
 {
   "dependencies": {
-    "monaco-editor": "^0.54.0"
+    "monaco-editor": "^0.54.0",
+    "monaco-editor-webpack-plugin": "^7.1.1"
+  },
+  "devDependencies": {
+    "css-loader": "^7.1.2",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.102.1",
+    "webpack-cli": "^6.0.1"
   }
 }

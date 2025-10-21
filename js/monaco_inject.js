@@ -1,3 +1,5 @@
+import * as monaco from 'monaco-editor';
+
 
 $(document).ready(function() {
 	const module = ExternalModules.Monaco.ExternalModule;
@@ -81,19 +83,10 @@ $(document).ready(function() {
 			return;
 		}
 
-		// FIXME
-		// I would love to replace this with a local install
-		// but I do not know what I am doing
-		let t = "";
-		t = module.tt('monaco_path');
-		t = "https://cdn.jsdelivr.net/npm/monaco-editor@0.54.0/min/vs"; // this always works
-		console.log(`require config: ${t}`);
-		require.config({ paths: { vs: t } });
-
 		target_element = $("#monaco_div")[0];
 
-		require(["vs/editor/editor.main"], function () {
-			var editor = monaco.editor.create(target_element, {
+		
+		var editor = monaco.editor.create(target_element, {
 				value: original_content,
 				language: "html",
 				automaticLayout: true,
@@ -102,9 +95,6 @@ $(document).ready(function() {
 				minimap: {enabled: false}
 			});
 			this_editor = editor;
-		});
-
-
 	}
 
 	function overwriteContent() {
